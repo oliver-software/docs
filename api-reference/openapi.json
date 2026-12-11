@@ -229,7 +229,7 @@
     },
     "/services/core/open_api/v1/appointments": {
       "get": {
-        "description": "List appointments",
+        "description": "List appointments booked online and appointments Oliver's AI booked: on a website chat, over text, or on a phone call. booking_channel says which.",
         "parameters": [
           {
             "name": "X-Client-Id",
@@ -3723,17 +3723,30 @@
             "format": "date-time",
             "description": "The date/time the appointment was last updated in ISO 8601 format"
           },
-          "referral_source": {
+          "booking_channel": {
             "type": "string",
-            "description": "If a referral source (utm_source) was provided to the session in which the appointment was booked online, it will be returned here"
+            "description": "How the appointment was booked. 'online_booking' (the online booking page), 'website_chat' (the chat on the clinic's website or booking page), 'ai_sms' (a text conversation with Oliver's AI), 'ai_phone_inbound' (a call to the clinic answered by Oliver's AI) or 'ai_phone_outbound' (a call from Oliver's AI)"
+          },
+          "referral_source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The utm_source the client arrived with. For an online booking, from the booking page's link. For a website chat booking, from the clinic website page where the chat was opened, so a booking that started from an ad is credited to the ad. Without one, a website chat or AI booking returns 'oliver'"
           },
           "referral_campaign": {
-            "type": "string",
-            "description": "If a referral campaign (utm_campaign) was provided to the session in which the appointment was booked online, it will be returned here"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The utm_campaign the client arrived with, from the same place as referral_source. Without UTMs, an AI booking returns Oliver's campaign name"
           },
           "referral_medium": {
-            "type": "string",
-            "description": "If a referral medium (utm_medium) was provided to the session in which the appointment was booked online, it will be returned here"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The utm_medium the client arrived with, from the same place as referral_source. Without UTMs, a website chat booking returns 'website_chat' and other AI bookings 'ai_sms' or 'ai_phone'"
           },
           "client_first_name": {
             "type": "string",
