@@ -3732,14 +3732,14 @@
               "string",
               "null"
             ],
-            "description": "The utm_source the client arrived with. For an online booking, from the booking page's link. For a website chat booking, from the clinic website page where the chat was opened, or from the booking page's link when the chat was opened on the booking page, so a booking that started from an ad is credited to the ad. Without one, a website chat or AI booking returns 'oliver'"
+            "description": "The utm_source the client arrived with. For an online booking, from the booking page's link. For a website chat booking, from the clinic website page where the chat was opened, or from the booking page's link when the chat was opened on the booking page, so a booking that started from an ad is credited to the ad. Without one, a website chat, text or call booking usually returns 'oliver', and may be null"
           },
           "referral_campaign": {
             "type": [
               "string",
               "null"
             ],
-            "description": "The utm_campaign the client arrived with, from the same place as referral_source. Without UTMs, an AI booking returns Oliver's campaign name"
+            "description": "The utm_campaign the client arrived with, from the same place as referral_source. Without UTMs, a website chat or text booking returns Oliver's campaign name"
           },
           "referral_medium": {
             "type": [
