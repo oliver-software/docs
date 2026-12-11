@@ -3732,7 +3732,7 @@
               "string",
               "null"
             ],
-            "description": "The utm_source the client arrived with. For an online booking, from the booking page's link. For a website chat booking, from the clinic website page where the chat was opened, so a booking that started from an ad is credited to the ad. Without one, a website chat or AI booking returns 'oliver'"
+            "description": "The utm_source the client arrived with. For an online booking, from the booking page's link. For a website chat booking, from the clinic website page where the chat was opened, or from the booking page's link when the chat was opened on the booking page, so a booking that started from an ad is credited to the ad. Without one, a website chat or AI booking returns 'oliver'"
           },
           "referral_campaign": {
             "type": [
